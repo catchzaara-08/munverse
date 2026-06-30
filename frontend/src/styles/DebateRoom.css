@@ -1,0 +1,71 @@
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#11284b;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:30px;
+}
+
+.header h1{
+    margin:0;
+    font-size:34px;
+}
+
+.header p{
+    opacity:.8;
+}
+
+.session-info{
+    display:flex;
+    gap:40px;
+}
+
+.session-info div{
+    text-align:center;
+}
+
+.session-info strong{
+    display:block;
+    color:#90caf9;
+}
+.timeline{
+
+    margin-top:30px;
+
+    background:#132b4d;
+
+    padding:20px;
+
+    border-radius:15px;
+
+}
+
+.timeline h2{
+
+    margin-bottom:15px;
+
+}
+
+.timeline-step{
+
+    padding:12px;
+
+    font-size:18px;
+
+}
+
+.timeline-step.active{
+
+    color:#4caf50;
+
+    font-weight:bold;
+
+}
+
+.timeline-step.completed{
+
+    color:#90caf9;
+
+}

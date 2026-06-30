@@ -1,0 +1,35 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,sans-serif;
+}
+
+body{
+  background:#07111f;
+  color:white;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button{
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+.section-title{
+
+    font-size:32px;
+
+    margin:40px 0 20px;
+
+    text-align:center;
+
+    color:white;
+
+    letter-spacing:1px;
+
+}

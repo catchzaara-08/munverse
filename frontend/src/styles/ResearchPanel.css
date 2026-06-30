@@ -1,0 +1,39 @@
+.research-panel{
+
+    width:320px;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.research-panel h2{
+
+    color:white;
+
+    margin-bottom:15px;
+
+    text-align:center;
+
+}
+
+.research-card{
+
+    background:#10213d;
+
+    color:white;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    min-height:420px;
+
+    line-height:1.7;
+
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+
+    overflow-y:auto;
+
+}

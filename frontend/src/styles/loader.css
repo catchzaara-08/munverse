@@ -1,0 +1,66 @@
+.loader-container{
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    background:#071426;
+
+    color:white;
+
+    overflow:hidden;
+
+}
+
+.loader-container h1{
+
+    font-size:4rem;
+
+    margin-bottom:15px;
+
+}
+
+.loader-container h2{
+
+    color:#c6d6ff;
+
+    margin-bottom:40px;
+
+}
+
+.loader-container p{
+
+    font-size:1.3rem;
+
+    margin-bottom:40px;
+
+    color:#ffd166;
+
+}
+
+.progress-bar{
+
+    width:450px;
+
+    height:12px;
+
+    background:#24364f;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.progress{
+
+    height:100%;
+
+    background:#2ec4ff;
+
+}

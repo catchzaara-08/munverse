@@ -1,0 +1,53 @@
+.timeline-panel{
+
+    width:320px;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.timeline-panel h2{
+
+    color:white;
+
+    text-align:center;
+
+    margin-bottom:15px;
+
+}
+
+.timeline-card{
+
+    background:#10213d;
+
+    color:white;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    min-height:420px;
+
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+
+}
+
+.timeline-item{
+
+    padding:10px;
+
+    margin-bottom:8px;
+
+    border-radius:10px;
+
+}
+
+.active-step{
+
+    background:#1f5fff;
+
+    font-weight:bold;
+
+}
