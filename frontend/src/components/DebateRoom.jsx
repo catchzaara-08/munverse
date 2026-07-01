@@ -57,75 +57,157 @@ function DebateRoom({ data }) {
 
         <div className="debate-room">
 
-            <Header />
+            <div className="debate-room__ambient" aria-hidden="true" />
 
-            <StatusBar
-                topic={data?.topic || "AI Governance"}
-                currentSpeaker={currentSpeaker}
-                debateStatus={data?.status || "Live Debate"}
-            />
+            <div className="debate-room__shell">
 
-            <Moderator
-                stage={data?.stage || "Opening Statements"}
-                message={data?.moderator || "Moderator is opening the debate..."}
-            />
+                <div className="debate-room__top-bar">
 
-            <div className="delegates-container">
+                    <Header />
 
-                <DelegatePanel
-                    country="India"
-                    flag="🇮🇳"
-                    status={
-                        currentSpeaker === "India"
-                            ? "🟢 Speaking"
-                            : "⚪ Waiting"
-                    }
-                    statement={data?.india || "Waiting..."}
-                />
+                    <StatusBar
+                        topic={data?.topic || "AI Governance"}
+                        currentSpeaker={currentSpeaker}
+                        debateStatus={data?.status || "Live Debate"}
+                    />
 
-                <DelegatePanel
-                    country="USA"
-                    flag="🇺🇸"
-                    status={
-                        currentSpeaker === "USA"
-                            ? "🟢 Speaking"
-                            : "⚪ Waiting"
-                    }
-                    statement={data?.usa || "Waiting..."}
-                />
+                </div>
 
-                <DelegatePanel
-                    country="China"
-                    flag="🇨🇳"
-                    status={
-                        currentSpeaker === "China"
-                            ? "🟢 Speaking"
-                            : "⚪ Waiting"
-                    }
-                    statement={data?.china || "Waiting..."}
-                />
+                <div className="debate-room__workspace">
+
+                    <div className="debate-room__main">
+
+                        <section className="debate-room__section debate-room__section--moderator">
+
+                            <Moderator
+                                stage={data?.stage || "Opening Statements"}
+                                message={data?.moderator || "Moderator is opening the debate..."}
+                            />
+
+                        </section>
+
+                        <section className="debate-room__section debate-room__section--delegates">
+
+                            <div className="debate-room__section-label">
+                                <span className="debate-room__section-tag">Floor</span>
+                                <h2 className="debate-room__section-title">Delegate Statements</h2>
+                            </div>
+
+                            <div className="delegates-container">
+
+                                <div
+                                    className={
+                                        currentSpeaker === "India"
+                                            ? "delegate-slot delegate-slot--speaking"
+                                            : "delegate-slot"
+                                    }
+                                >
+
+                                    <DelegatePanel
+                                        country="India"
+                                        flag="🇮🇳"
+                                        status={
+                                            currentSpeaker === "India"
+                                                ? "🟢 Speaking"
+                                                : "⚪ Waiting"
+                                        }
+                                        statement={data?.india || "Waiting..."}
+                                    />
+
+                                </div>
+
+                                <div
+                                    className={
+                                        currentSpeaker === "USA"
+                                            ? "delegate-slot delegate-slot--speaking"
+                                            : "delegate-slot"
+                                    }
+                                >
+
+                                    <DelegatePanel
+                                        country="USA"
+                                        flag="🇺🇸"
+                                        status={
+                                            currentSpeaker === "USA"
+                                                ? "🟢 Speaking"
+                                                : "⚪ Waiting"
+                                        }
+                                        statement={data?.usa || "Waiting..."}
+                                    />
+
+                                </div>
+
+                                <div
+                                    className={
+                                        currentSpeaker === "China"
+                                            ? "delegate-slot delegate-slot--speaking"
+                                            : "delegate-slot"
+                                    }
+                                >
+
+                                    <DelegatePanel
+                                        country="China"
+                                        flag="🇨🇳"
+                                        status={
+                                            currentSpeaker === "China"
+                                                ? "🟢 Speaking"
+                                                : "⚪ Waiting"
+                                        }
+                                        statement={data?.china || "Waiting..."}
+                                    />
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <section className="debate-room__section debate-room__section--intel">
+
+                            <div className="debate-room__section-label">
+                                <span className="debate-room__section-tag">Intelligence</span>
+                                <h2 className="debate-room__section-title">Research & Outcomes</h2>
+                            </div>
+
+                            <div className="bottom-panels">
+
+                                <ResearchPanel
+                                    research={data?.research || "Research loading..."}
+                                />
+
+                                <JudgePanel
+                                    verdict={data?.judge || "Judge is evaluating..."}
+                                />
+
+                                <ResolutionPanel
+                                    resolution={data?.resolution || "Resolution will appear here..."}
+                                />
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <aside className="debate-room__sidebar">
+
+                        <div className="debate-room__sidebar-panel">
+
+                            <AgentStatus agents={agents} />
+
+                        </div>
+
+                        <div className="debate-room__sidebar-panel">
+
+                            <Timeline currentStep={2} />
+
+                        </div>
+
+                    </aside>
+
+                </div>
 
             </div>
-
-            <div className="bottom-panels">
-
-                <ResearchPanel
-                    research={data?.research || "Research loading..."}
-                />
-
-                <JudgePanel
-                    verdict={data?.judge || "Judge is evaluating..."}
-                />
-
-                <ResolutionPanel
-                    resolution={data?.resolution || "Resolution will appear here..."}
-                />
-
-            </div>
-
-            <AgentStatus agents={agents} />
-
-            <Timeline currentStep={2} />
 
         </div>
 

@@ -5,106 +5,85 @@ import Loader from "./components/Loader";
 import DebateRoom from "./components/DebateRoom";
 import Resolution from "./components/Resolution";
 
-
 function App() {
 
+    const [stage, setStage] = useState("intro");
+    const [topic, setTopic] = useState("");
+    const [data, setData] = useState(null);
 
-  const [stage,setStage] = useState("intro");
+    async function startDebate() {
 
-  const [topic,setTopic] = useState("");
+        try {
 
-  const [data,setData] = useState(null);
+            setStage("loading");
 
+            const response = await fetch(
+                `http://127.0.0.1:8000/debate/${encodeURIComponent(topic)}`
+            );
 
+            if (!response.ok) {
+                throw new Error("Backend Error");
+            }
 
-  async function startDebate() {
+            const result = await response.json();
 
-    try {
+            console.log(result);
 
-        setStage("loading");
+            // Store only the simulation object
+            setData(result.simulation);
 
-        const response = await fetch(
-            `http://127.0.0.1:8000/debate/${topic}`
-        );
+            setStage("debate");
 
-        if (!response.ok) {
-            throw new Error("Backend Error");
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Could not connect to backend.");
+
+            setStage("intro");
+
         }
 
-        const result = await response.json();
-
-        setData(result);
-
-        setStage("debate");
-
-    } catch (error) {
-
-        console.error(error);
-
-        alert("Could not connect to backend.");
-
-        setStage("intro");
-
     }
+
+    return (
+
+        <>
+
+            {stage === "intro" && (
+
+                <Intro
+                    setStage={setStage}
+                    topic={topic}
+                    setTopic={setTopic}
+                    startDebate={startDebate}
+                />
+
+            )}
+
+            {stage === "loading" && <Loader />}
+
+            {stage === "debate" && (
+
+                <DebateRoom
+                    data={data}
+                    setStage={setStage}
+                />
+
+            )}
+
+            {stage === "resolution" && (
+
+                <Resolution
+                    data={data}
+                />
+
+            )}
+
+        </>
+
+    );
 
 }
-
-
-
-  return (
-
-    <>
-
-
-    {
-      stage==="intro" &&
-
-      <Intro 
-      setStage={setStage}
-      topic={topic}
-      setTopic={setTopic}
-      startDebate={startDebate}
-      />
-
-    }
-
-
-
-    {
-      stage==="loading" &&
-
-      <Loader/>
-
-    }
-
-
-
-    {
-      stage==="debate" &&
-
-      <DebateRoom
-  data={data}
-  setStage={setStage}
-/>
-
-    }
-
-
-
-    {
-      stage==="resolution" &&
-
-      <Resolution data={data}/>
-
-    }
-
-
-    </>
-
-  )
-
-
-}
-
 
 export default App;
