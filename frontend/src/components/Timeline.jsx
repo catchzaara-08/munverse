@@ -1,22 +1,48 @@
-function Timeline({ currentStep }) {
+function Timeline({ stage }) {
+
 
     const steps = [
+        {
+            name: "Research",
+            match: "Research"
+        },
 
-        "Research",
+        {
+            name: "Moderator",
+            match: "Moderator"
+        },
 
-        "Moderator",
+        {
+            name: "India Delegate",
+            match: "India"
+        },
 
-        "India",
+        {
+            name: "USA Delegate",
+            match: "USA"
+        },
 
-        "USA",
+        {
+            name: "China Delegate",
+            match: "China"
+        },
 
-        "China",
+        {
+            name: "Judge",
+            match: "Judge"
+        },
 
-        "Judge",
-
-        "Resolution"
-
+        {
+            name: "Resolution",
+            match: "Resolution"
+        }
     ];
+
+
+    const currentIndex = steps.findIndex(
+        step => stage?.includes(step.match)
+    );
+
 
     return (
 
@@ -24,33 +50,61 @@ function Timeline({ currentStep }) {
 
             <h2>📅 Debate Progress</h2>
 
-            {steps.map((step, index) => (
+
+            {steps.map((step,index)=>(
+
 
                 <div
+
                     key={index}
-                    className={`timeline-step ${
-                        index < currentStep
+
+                    className={
+
+                        `timeline-step ${
+                        
+                        index < currentIndex
                             ? "completed"
-                            : index === currentStep
+
+                            : index === currentIndex
                             ? "active"
+
                             : ""
-                    }`}
+
+                        }`
+
+                    }
+
                 >
 
-                    {index < currentStep ? "✅" : index === currentStep ? "🟢" : "⚪"}
+                    {
+
+                    index < currentIndex
+                    ? "✅"
+
+                    : index === currentIndex
+                    ? "🟢"
+
+                    : "⚪"
+
+                    }
+
 
                     {" "}
 
-                    {step}
+                    {step.name}
+
 
                 </div>
 
+
             ))}
+
 
         </div>
 
     );
 
 }
+
 
 export default Timeline;

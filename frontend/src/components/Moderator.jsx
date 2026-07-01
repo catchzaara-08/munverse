@@ -2,12 +2,18 @@ import { useEffect, useState } from "react";
 
 import "../styles/Moderator.css";
 
-function Moderator({ message, stage }) {
+function Moderator({ message = "", stage }) {
 
     const [displayText, setDisplayText] = useState("");
-    const [isTyping, setIsTyping] = useState(true);
+    const [isTyping, setIsTyping] = useState(false);
 
     useEffect(() => {
+
+        if (!message) {
+            setDisplayText("Waiting for the moderator...");
+            setIsTyping(false);
+            return;
+        }
 
         let index = 0;
 
@@ -16,21 +22,16 @@ function Moderator({ message, stage }) {
 
         const interval = setInterval(() => {
 
-            if (index < message.length) {
+            index++;
 
-                setDisplayText(message.substring(0, index + 1));
+            setDisplayText(message.substring(0, index));
 
-                index++;
-
-            } else {
-
-                setIsTyping(false);
-
+            if (index >= message.length) {
                 clearInterval(interval);
-
+                setIsTyping(false);
             }
 
-        }, 18);
+        }, 20);
 
         return () => clearInterval(interval);
 
@@ -42,11 +43,13 @@ function Moderator({ message, stage }) {
 
             <div className="moderator-panel__header">
 
-                <div className="moderator-avatar" aria-hidden="true">
+                <div className="moderator-avatar">
 
-                    <span className="moderator-avatar__ring" />
+                    <span className="moderator-avatar__ring"></span>
 
-                    <span className="moderator-avatar__icon">🎙</span>
+                    <span className="moderator-avatar__icon">
+                        🎙
+                    </span>
 
                 </div>
 
@@ -54,13 +57,15 @@ function Moderator({ message, stage }) {
 
                     <h2>Session Moderator</h2>
 
-                    <span className="moderator-stage-badge">{stage}</span>
+                    <span className="moderator-stage-badge">
+                        {stage}
+                    </span>
 
                 </div>
 
                 <span className="moderator-live-badge">
 
-                    <span className="moderator-live-badge__dot" aria-hidden="true" />
+                    <span className="moderator-live-badge__dot"></span>
 
                     Live
 
@@ -68,11 +73,17 @@ function Moderator({ message, stage }) {
 
             </div>
 
-            <div className={`moderator-message ${isTyping ? "moderator-message--typing" : ""}`}>
+            <div
+                className={`moderator-message ${
+                    isTyping ? "moderator-message--typing" : ""
+                }`}
+            >
 
                 {displayText}
 
-                {isTyping && <span className="moderator-message__cursor" aria-hidden="true" />}
+                {isTyping && (
+                    <span className="moderator-message__cursor">|</span>
+                )}
 
             </div>
 

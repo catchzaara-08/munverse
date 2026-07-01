@@ -1,10 +1,26 @@
 import { useEffect, useState } from "react";
 
-function DelegatePanel({ country, flag, status, statement }) {
+function DelegatePanel({
+    country,
+    flag,
+    status,
+    statement = "",
+    speaking
+}) {
 
     const [displayText, setDisplayText] = useState("");
 
     useEffect(() => {
+
+        if (!speaking) {
+            setDisplayText("");
+            return;
+        }
+
+        if (!statement) {
+            setDisplayText("...");
+            return;
+        }
 
         let i = 0;
 
@@ -15,7 +31,6 @@ function DelegatePanel({ country, flag, status, statement }) {
             if (i < statement.length) {
 
                 setDisplayText(statement.substring(0, i + 1));
-
                 i++;
 
             } else {
@@ -28,7 +43,7 @@ function DelegatePanel({ country, flag, status, statement }) {
 
         return () => clearInterval(interval);
 
-    }, [statement]);
+    }, [statement, speaking]);
 
     return (
 
@@ -36,15 +51,22 @@ function DelegatePanel({ country, flag, status, statement }) {
 
             <div className="delegate-header">
 
-                <h2>{flag} {country}</h2>
+                <h2>
+                    {flag} {country}
+                </h2>
 
-                <span className="status">{status}</span>
+                <span className="status">
+                    {status}
+                </span>
 
             </div>
 
             <div className="delegate-statement">
 
-                {displayText}
+                {speaking
+                    ? displayText
+                    : "🕒 Waiting for floor..."
+                }
 
             </div>
 

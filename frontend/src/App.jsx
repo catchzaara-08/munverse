@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Intro from "./components/Intro";
 import Loader from "./components/Loader";
@@ -29,7 +29,6 @@ function App() {
 
             console.log(result);
 
-            // Store only the simulation object
             setData(result.simulation);
 
             setStage("debate");
@@ -46,6 +45,38 @@ function App() {
 
     }
 
+    // ===========================
+    // LIVE UPDATES
+    // ===========================
+
+    useEffect(() => {
+
+        if (stage !== "debate") return;
+
+        const interval = setInterval(async () => {
+
+            try {
+
+                const response = await fetch(
+                    `http://127.0.0.1:8000/debate/${encodeURIComponent(topic)}`
+                );
+
+                const result = await response.json();
+
+                setData(result.simulation);
+
+            } catch (error) {
+
+                console.log(error);
+
+            }
+
+        }, 3000);
+
+        return () => clearInterval(interval);
+
+    }, [stage, topic]);
+
     return (
 
         <>
@@ -53,7 +84,6 @@ function App() {
             {stage === "intro" && (
 
                 <Intro
-                    setStage={setStage}
                     topic={topic}
                     setTopic={setTopic}
                     startDebate={startDebate}
@@ -61,7 +91,11 @@ function App() {
 
             )}
 
-            {stage === "loading" && <Loader />}
+            {stage === "loading" && (
+
+                <Loader />
+
+            )}
 
             {stage === "debate" && (
 

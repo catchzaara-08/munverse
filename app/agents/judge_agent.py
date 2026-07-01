@@ -3,85 +3,130 @@ from app.services.llm_router import generate_llm_response
 
 def judge_debate(memory):
 
+
     prompt = f"""
-You are the Chief Judge of a United Nations Model UN debate.
+
+You are the Chief Judge of a Model United Nations competition.
+
 
 Topic:
+
 {memory.topic}
 
-Research Summary:
-{memory.research}
 
-==============================
-OPENING STATEMENTS
-==============================
+The debate included these delegates:
 
-India:
+
+INDIA OPENING:
 {memory.india}
 
-USA:
+
+USA OPENING:
 {memory.usa}
 
-China:
+
+CHINA OPENING:
 {memory.china}
 
-==============================
-REBUTTAL ROUND
-==============================
 
-India:
+
+REBUTTALS:
+
+INDIA:
 {memory.india_rebuttal}
+
 
 USA:
 {memory.usa_rebuttal}
 
-China:
+
+CHINA:
 {memory.china_rebuttal}
 
-==============================
-CLOSING STATEMENTS
-==============================
 
-India:
+
+CLOSING STATEMENTS:
+
+INDIA:
 {memory.india_closing}
+
 
 USA:
 {memory.usa_closing}
 
-China:
+
+CHINA:
 {memory.china_closing}
 
-==============================
 
-Evaluate the complete debate.
 
-Your evaluation should include:
 
-1. Summary of each country's overall position.
+Evaluate this debate like an official MUN judge.
 
-2. Quality of the opening statements.
 
-3. Effectiveness of the rebuttals.
+Consider:
 
-4. Strength of the closing statements.
+- Argument strength
+- Evidence usage
+- Diplomatic ability
+- Rebuttal effectiveness
+- Feasibility of solutions
+- Understanding of the topic
 
-5. Diplomatic conduct of each delegate.
 
-6. Strengths of each delegate.
 
-7. Weaknesses of each delegate.
+Return exactly this format:
 
-8. Which delegate presented the strongest overall case and why.
 
-9. Practicality of the proposed solutions.
+MUN JUDGE VERDICT
 
-10. Final verdict.
 
-Remain completely neutral.
+INDIA DELEGATE
 
-Keep the response between 300-400 words.
+Argument Score:
+Evidence Score:
+Diplomacy Score:
 
-Use a professional United Nations tone.
+Strengths:
+
+Weaknesses:
+
+
+
+USA DELEGATE
+
+Argument Score:
+Evidence Score:
+Diplomacy Score:
+
+Strengths:
+
+Weaknesses:
+
+
+
+CHINA DELEGATE
+
+Argument Score:
+Evidence Score:
+Diplomacy Score:
+
+Strengths:
+
+Weaknesses:
+
+
+
+FINAL WINNER:
+
+Reason:
+
+
+Keep the tone professional and unbiased.
+
 """
 
-    return generate_llm_response(prompt)
+
+    response = generate_llm_response(prompt)
+
+    return response

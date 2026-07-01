@@ -4,33 +4,81 @@ from app.services.llm_router import generate_llm_response
 def usa_closing(memory):
 
     prompt = f"""
-You are the official delegate of the United States.
+
+You are the official Delegate of the United States in a Model United Nations debate.
+
 
 Topic:
+
 {memory.topic}
 
-Research:
-{memory.research}
 
-Opening Statement:
+
+USA Opening Statement:
+
 {memory.usa}
 
-Rebuttal:
+
+
+USA Rebuttal:
+
 {memory.usa_rebuttal}
 
-Provide the USA's closing statement.
 
-Your response should:
 
-1. Summarize the USA's position.
 
-2. Mention areas of cooperation.
+You are delivering the FINAL CLOSING STATEMENT of the United States.
 
-3. Recommend one final global action.
 
-4. End with a diplomatic conclusion.
 
-Keep it between 100-120 words.
+Include:
+
+
+1. Final position of the United States
+
+2. Key arguments defended during the debate
+
+3. Areas where cooperation is possible
+
+4. One final realistic international action
+
+5. Strong diplomatic conclusion
+
+
+
+Rules:
+
+- Speak only as the USA delegate.
+- Do not mention AI.
+- Do not summarize mechanically.
+- Sound like a real UN representative.
+- Be diplomatic and confident.
+
+
+
+Structure:
+
+
+Honourable Chair,
+
+Distinguished delegates,
+
+[Closing Statement]
+
+
+Thank you, Honourable Chair.
+
+
+
+Length:
+
+150-200 words.
+
 """
 
-    return generate_llm_response(prompt)
+
+    response = generate_llm_response(prompt)
+
+    memory.set("usa_closing", response)
+
+    return response

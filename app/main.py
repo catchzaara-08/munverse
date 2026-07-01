@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import threading
 
 from app.agents.research_agent import research_topic
 from app.orchestrator.debate_orchestrator import run_debate
-
 
 app = FastAPI(
     title="MUNVerse API",
@@ -28,7 +28,13 @@ app.add_middleware(
 )
 
 # ==========================================
-# Home
+# GLOBAL MEMORY
+# ==========================================
+
+debate_sessions = {}
+
+# ==========================================
+# HOME
 # ==========================================
 
 @app.get("/")
@@ -40,9 +46,8 @@ def home():
         "version": "1.0.0"
     }
 
-
 # ==========================================
-# Health Check
+# HEALTH
 # ==========================================
 
 @app.get("/health")
@@ -53,9 +58,8 @@ def health():
         "service": "MUNVerse API"
     }
 
-
 # ==========================================
-# Research Endpoint
+# RESEARCH
 # ==========================================
 
 @app.get("/research/{topic}")
@@ -78,22 +82,58 @@ def research(topic: str):
             "error": str(e)
         }
 
+# ==========================================
+# BACKGROUND DEBATE
+# ==========================================
+
+def run_background(topic):
+
+    memory = run_debate(topic)
+
+    debate_sessions[topic] = memory
 
 # ==========================================
-# Debate Endpoint
+# DEBATE
 # ==========================================
 
 @app.get("/debate/{topic}")
 def debate(topic: str):
 
-    print("\n========== MUNVerse DEBATE STARTED ==========")
-    print(f"Topic : {topic}")
+    # First request -> start debate
+    if topic not in debate_sessions:
 
-    result = run_debate(topic)
+        debate_sessions[topic] = {
+            "topic": topic,
+            "currentSpeaker": "Research Agent",
+            "currentAgent": "Research Agent",
+            "status": "Starting Debate",
+            "stage": "Research",
+            "progress": 0,
+            "logs": [],
+            "research": "",
+            "moderator": "",
+            "india": "",
+            "usa": "",
+            "china": "",
+            "india_rebuttal": "",
+            "usa_rebuttal": "",
+            "china_rebuttal": "",
+            "india_closing": "",
+            "usa_closing": "",
+            "china_closing": "",
+            "judge": "",
+            "resolution": ""
+        }
 
-    print("========== MUNVerse DEBATE FINISHED ==========\n")
+        thread = threading.Thread(
+            target=run_background,
+            args=(topic,),
+            daemon=True
+        )
+
+        thread.start()
 
     return {
         "success": True,
-        "simulation": result
+        "simulation": debate_sessions[topic]
     }

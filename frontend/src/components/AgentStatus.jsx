@@ -1,27 +1,93 @@
 function AgentStatus({ agents }) {
 
+
     return (
 
         <div className="agent-status">
 
-            <h2>🤖 AI Agent Activity</h2>
 
-            {agents.map((agent, index) => (
+            <h2>
+                🤖 AI Chamber Agents
+            </h2>
 
-                <div key={index} className="agent-row">
 
-                    <span>{agent.icon} {agent.name}</span>
 
-                    <span>{agent.status}</span>
+            <div className="agent-list">
+
+
+            {
+
+            agents.map((agent,index)=>(
+
+
+                <div 
+                key={index}
+                className="agent-row"
+                >
+
+
+
+                    <div className="agent-name">
+
+
+                        <span className="agent-icon">
+
+                        {agent.icon}
+
+                        </span>
+
+
+                        <span>
+
+                        {agent.name}
+
+                        </span>
+
+
+                    </div>
+
+
+
+
+
+                    <span 
+
+                    className={
+
+                    agent.status.includes("Speaking")
+                    ?
+                    "agent-live"
+                    :
+                    "agent-wait"
+
+                    }
+
+                    >
+
+                    {agent.status}
+
+
+                    </span>
+
+
 
                 </div>
 
-            ))}
+
+            ))
+
+            }
+
+
+            </div>
+
+
 
         </div>
 
     );
 
 }
+
 
 export default AgentStatus;

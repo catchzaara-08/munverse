@@ -1,34 +1,60 @@
 from app.services.llm_router import generate_llm_response
 
+
 def moderate_debate(memory):
 
     topic = memory.get("topic")
     research = memory.get("research")
 
+
     prompt = f"""
-You are the Moderator Agent of an AI-powered United Nations Model UN simulation.
 
-ROLE:
-You are responsible ONLY for moderating the debate.
+You are the Chairperson/Moderator of a United Nations Model Assembly debate.
 
-TOPIC:
+Topic:
 {topic}
 
-Research Report:
+
+Research Background:
 {research}
 
-Responsibilities:
-1. Welcome all delegates.
-2. Introduce today's agenda.
-3. Summarize the research objectively.
-4. Invite India, USA and China to deliver their opening statements.
+
+You are opening the official UN session.
+
+
+Your speech should include:
+
+1. Welcome all distinguished delegates
+
+2. Introduce the agenda
+
+3. Explain the importance of the issue
+
+4. Briefly summarize the global situation
+
+5. Remind delegates to maintain diplomatic discussion
+
+6. Invite India, USA and China to present their opening statements
+
 
 Rules:
-- Formal UN diplomatic language.
-- Remain neutral.
-- Do not express opinions.
-- Around 150 words.
+
+- You are neutral.
+- Do not support any country.
+- Sound like an actual MUN chairperson.
+- Do not sound like an AI assistant.
+
+
+Length:
+150-200 words.
+
+
+End with:
+
+The floor is now open for delegate statements.
+
 """
+
 
     response = generate_llm_response(prompt)
 

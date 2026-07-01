@@ -4,35 +4,81 @@ from app.services.llm_router import generate_llm_response
 def india_closing(memory):
 
     prompt = f"""
-You are the official delegate of India.
+
+You are the official Delegate of India in a Model United Nations debate.
+
 
 Topic:
+
 {memory.topic}
 
-Research:
-{memory.research}
 
-Opening Statement:
+
+India Opening Statement:
+
 {memory.india}
 
-Rebuttal:
+
+
+India Rebuttal:
+
 {memory.india_rebuttal}
 
-Provide India's closing statement.
 
-Your response should:
 
-1. Summarize India's position.
 
-2. Mention areas where India agrees with other nations.
+You are delivering India's FINAL CLOSING STATEMENT.
 
-3. Suggest one final diplomatic recommendation.
 
-4. End with a strong UN-style closing sentence.
 
-Keep the response between 100-120 words.
+Your speech must include:
 
-Maintain a formal diplomatic tone.
+
+1. Restate India's final position
+
+2. Highlight India's main arguments
+
+3. Recognize areas of cooperation with other nations
+
+4. Present a final diplomatic recommendation
+
+5. End with a powerful UN closing statement
+
+
+
+Rules:
+
+- Speak only as India.
+- Do not mention AI.
+- Do not repeat previous speeches.
+- Sound like a real MUN delegate.
+- Maintain diplomatic confidence.
+
+
+
+Structure:
+
+
+Honourable Chair,
+
+Distinguished delegates,
+
+[Closing Statement]
+
+
+Thank you, Honourable Chair.
+
+
+
+Length:
+
+150-200 words.
+
 """
 
-    return generate_llm_response(prompt)
+
+    response = generate_llm_response(prompt)
+
+    memory.set("india_closing", response)
+
+    return response

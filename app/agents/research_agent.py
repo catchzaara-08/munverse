@@ -1,8 +1,22 @@
 from app.services.llm_router import generate_llm_response
 
+
 def research_topic(memory):
 
-    topic = memory.get("topic")
+    # ---------------------------------
+    # Supports both:
+    # research_topic("Climate Change")
+    # research_topic(DebateMemory)
+    # ---------------------------------
+
+    if isinstance(memory, str):
+
+        topic = memory
+
+    else:
+
+        topic = memory.get("topic")
+
 
     prompt = f"""
 You are the Research Agent in an AI-powered Model United Nations simulation.
@@ -30,13 +44,15 @@ Rules:
 - Stay completely neutral.
 - Use formal UN language.
 - Keep the report under 300 words.
-- Do not mention India, USA, or China specifically unless required by the topic.
+- Do not mention India, USA, or China specifically unless required.
 - Return only the research report.
-
 """
 
     response = generate_llm_response(prompt)
 
-    memory.set("research", response)
+    # Only save into memory if DebateMemory was passed
+    if not isinstance(memory, str):
+
+        memory.set("research", response)
 
     return response
